@@ -29,7 +29,7 @@ jobs:
 
       - name: Test message
         if: github.event_name == 'workflow_dispatch'
-        run: curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" -d chat_id=${{ secrets.TELEGRAM_CHAT_ID }} -d text="Test: bot ishlayapti"
+        run: curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" -d chat_id=${{ secrets.TELEGRAM_CHAT_ID }} -d text="Test bot ishlayapti"
 
       - name: Save state
         run: |
