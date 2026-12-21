@@ -104,7 +104,16 @@ def main():
     c1 = m15.iloc[-1]
     c2 = m15.iloc[-2]
     o, h, l, c = c1["Open"], c1["High"], c1["Low"], c1["Close"]
-
+    age = (now - last_close_time).total_seconds() / 60
+    print(f"Narx: {c:.2f} | sham: {last_close_time} | {age:.0f} daqiqa oldin")
+    print(f"H1 trend: {'BUY' if fast > slow else 'SELL'} | RSI: {r:.1f}")
+    print(f"EMA20: {pull:.2f}")
+    if fast > slow:
+        print("tegdi:", l <= pull, "| EMA ustida:", c > pull,
+              "| yashil:", c > o, "| yorib o'tdi:", c > c2["High"])
+    else:
+        print("tegdi:", h >= pull, "| EMA ostida:", c < pull,
+              "| qizil:", c < o, "| yorib o'tdi:", c < c2["Low"])
     side = None
     if fast > slow and l <= pull and c > pull and c > o and c > c2["High"] and r < RSI_MAX_BUY:
         side = "BUY"
